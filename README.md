@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/MND_Logo01.png" alt="MarkNoDown Logo" width="180" />
+</p>
+
 # MarkNoDown
 
 > **Offline-First Markdown & Multi-Engine Diagram Studio**  
