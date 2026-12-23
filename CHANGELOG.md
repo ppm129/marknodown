@@ -1,5 +1,33 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.2.2 (2026-12-24)
+
+### English
+- **Universal Multi-Tab Web Browser**:
+  - Generalized Notion-only web tabs into universal HTTP/HTTPS web tabs supporting any website, `localhost` dev servers, and Google search queries.
+  - Replaced Notion-only labels/badges (`N` / `N+`) with generic **Web** controls and globe icon, while preserving the existing sandboxed `persist:notion` session so logins and cookies stay intact.
+  - Added a compact **single-row inline URL address bar** inside the top toolbar (`Ctrl+L` to focus/select, auto-focus on new blank tab) to preserve maximum workspace height.
+  - Routes `target="_blank"` links directly into new Web tabs (`notion:open-new-tab`) while keeping OAuth/SSO popups working natively with zero preload.
+- **Direct Native Download Save/Browse Dialog**:
+  - Eliminated blank white popup windows during web downloads by keeping popup windows hidden until navigating to a non-`about:blank` page.
+  - Wired `will-download` with `item.setSaveDialogOptions` so Windows immediately displays the native **Save As / Browse** dialog (defaulting to the Downloads folder) and destroys download-only popups when finished.
+- **Real Website Favicons on Tabs**:
+  - Captures each site's favicon via `page-favicon-updated`, refreshes cleanly on origin change, persists in `session.json`, and displays it in the tab bar with a `Globe` fallback on error.
+
+### ภาษาไทย
+- **แท็บเว็บไซต์เปิดได้ทุกเว็บไซต์**:
+  - ปรับแท็บ Notion เดิมให้เปิดได้ทุกเว็บไซต์ `http://` / `https://` รวมถึง `localhost` และการค้นหา Google
+  - นำเมนูเฉพาะ Notion (`N` / `N+`) ออก เปลี่ยนเป็น **เว็บ / Web** และไอคอนลูกโลก พร้อมคงเซสชัน `persist:notion` ไว้เพื่อให้การล็อกอินเดิมยังอยู่ครบ
+  - เพิ่ม **ช่องใส่ URL ในแถบด้านบนแถวเดียว** (ไม่กินพื้นที่แสดงผล, กด `Ctrl+L` เพื่อโฟกัสช่อง URL และโฟกัสอัตโนมัติเมื่อเปิดแท็บเว็บใหม่)
+  - ลิงก์ `target="_blank"` เปิดเป็นแท็บเว็บใหม่ภายในโปรแกรมอัตโนมัติ และ popup ล็อกอิน OAuth/SSO ยังคงทำงานได้สมบูรณ์โดยไม่มี `preload`
+- **ดาวน์โหลดไฟล์ขึ้นหน้าต่าง Browse/Save ทันที**:
+  - ซ่อนหน้าต่าง popup เริ่มต้นจนกว่าจะโหลดหน้าเว็บจริง (ไม่ใช่ `about:blank`) จึงไม่เด้งหน้าต่างขาวว่างเปล่ามาบังจอ
+  - ผูก `will-download` + `item.setSaveDialogOptions` ให้ Windows เปิดหน้าต่าง **Save As / Browse** เลือกที่เก็บไฟล์ทันที และปิด popup ดาวน์โหลดอัตโนมัติเมื่อเสร็จ
+- **แสดงไอคอนจริง (Favicon) ของเว็บไซต์บนแท็บ**:
+  - ดึงไอคอนจริงจาก `page-favicon-updated`, ล้างค่าเก่าเมื่อเปลี่ยนโดเมน, บันทึก/กู้คืนใน `session.json` และแสดงบนแท็บพร้อมไอคอนลูกโลกสำรองกรณีโหลดไม่สำเร็จ
+
+---
+
 ## v1.2.1 (2026-12-24)
 
 ### English
@@ -49,61 +77,18 @@
 ## v1.1.1 (2026-12-23)
 
 ### English
-- **Enter Always Creates a New Block**: Every `Enter` creates an independent block — including paragraphs, headings, quotes, tables, code blocks, **bullets, numbered lists, checklists, and items inside Toggle blocks**.
-- **International Multi-Level List Hierarchy**:
-  - Bullets: `•` → `◦` → `▪` (`disc` → `circle` → `square`)
-  - Numbers: `1., 2., 3.` → `a., b., c.` → `i., ii., iii.` (`decimal` → `lower-alpha` → `lower-roman`)
-  - `Tab` indents one level, `Shift+Tab` / `Backspace` at line start outdents one level, `Enter` creates a new block at the same level, and auto-numbering preserves outer sequence (matching in Preview Edit, Preview, and HTML/PDF export).
-- **Multi-Block Selection & Free Drag-and-Drop**: Drag the 6-dot handle (`⋮⋮`) to reorder single or multiple blocks (marquee drag-select, `Shift+Click`, or multi-block text selection) with moving-count badge.
-- **Enhanced Toggle Blocks**: Auto-focuses the Toggle title immediately when inserted; every inner line is an independent block that can be dragged inside or **dragged directly out of the Toggle** (plus a 1-click **Move out of Toggle** action).
-- **Context-Aware Right-Click Menu (3 Modes)**: Adapts automatically for **text selection** (quick inline format strip + Cut/Copy/Paste/Clear), **multi-block selection** (Copy/Duplicate/Move/Clear/Delete), and **single block** (Turn Into grid, Copy/Paste, Add Below, Duplicate, Move Up/Down, Move out of Toggle, Delete).
-- **Tab Drag-to-Reorder & Context Menu**: Drag tabs freely to reorder; right-click tabs for Save, Save As, Rename (inline modal), Duplicate, Copy Path, Reveal in File Explorer, Close, Close Others, Close to the Right, and Close All.
-- **Smart Single-Row Markdown Toolbar (No Scrollbar) & Floating 2-Row Mode**: Complete formatting tools (`H1–H6`, `Underline`, `Highlight`, `Superscript`, `Subscript`, `Clear Format`, `Toggle` dropdown, `Footnote`, `Inline Math`, `Math Block`, 8 Diagrams). Overflow moves automatically into a **`⋯` (`More`)** popover instead of scrolling, with a direct **`X` Close** button and drag-handle docking to **Top**, **Bottom**, **Right**, or a **2-row Floating Palette** (position persisted across restarts).
+- **Enter Always Creates a New Block**, **International Multi-Level List Hierarchy** (`• → ◦ → ▪`, `1. → a. → i.`), **Multi-Block Selection & Free Drag-and-Drop**, **Enhanced Toggle Blocks** (auto-focus + drag out), **3-Mode Context-Aware Right-Click Menu**, **Tab Drag-to-Reorder & Context Menu**, and **Smart Single-Row Markdown Toolbar + Floating 2-Row Mode**.
 
 ### ภาษาไทย
-- **กด `Enter` สร้าง Block ใหม่ทุกกรณี**: รองรับทั้งย่อหน้า, หัวข้อ, Quote, ตาราง, โค้ด, **Bullet, Number, Checklist และแถวภายใน Toggle**
-- **โครงสร้าง Bullet & Number หลายระดับมาตรฐานสากล**:
-  - Bullet: `•` → `◦` → `▪` (`disc` → `circle` → `square`)
-  - Number: `1., 2., 3.` → `a., b., c.` → `i., ii., iii.` (`decimal` → `lower-alpha` → `lower-roman`)
-  - กด `Tab` เพิ่มระดับย่อย, `Shift+Tab` หรือ `Backspace` หน้าสุดเพื่อลดระดับขึ้น, `Enter` สร้างบล็อกใหม่ระดับเดิม และรันเลขลำดับอัตโนมัติ (แสดงผลตรงกันทั้ง Preview Edit, Preview และไฟล์ Export HTML/PDF)
-- **เลือกและลากย้ายหลายบล็อกพร้อมกัน**: ลากปุ่ม 6 จุด (`⋮⋮`) ย้ายได้ทั้งบล็อกเดี่ยวและหลายบล็อก (ลากคลุมพื้นที่ว่าง / `Shift+Click` / คลุมข้อความข้ามบล็อก) พร้อมป้ายแสดงจำนวนบล็อกที่กำลังย้าย
-- **ปรับปรุง Toggle Blocks**: โฟกัสที่บรรทัดหัวข้อทันทีเมื่อแทรก, ทุกแถวด้านในเป็นบล็อกอิสระ ลากสลับหรือ **ลากออกจาก Toggle ได้อิสระ** พร้อมปุ่มลัด **ย้ายออกจาก Toggle**
-- **เมนูคลิกขวาอัจฉริยะ 3 โหมด**: ปรับตามบริบท — **คลุมข้อความ** (แถบจัดรูปแบบด่วน/ตัด/คัดลอก/วาง/ล้างรูปแบบ), **เลือกหลายบล็อก** (คัดลอก/ทำสำเนา/เลื่อน/ยกเลิกเลือก/ลบ) และ **บล็อกเดี่ยว** (เปลี่ยนรูปแบบ/คัดลอก/วาง/เพิ่ม/ทำสำเนา/เลื่อน/ย้ายออกจาก Toggle/ลบ)
-- **ลากสลับแท็บ & เมนูคลิกขวาบนแท็บ**: ลากแท็บเรียงลำดับอิสระ และคลิกขวาเพื่อบันทึก, บันทึกเป็น..., เปลี่ยนชื่อไฟล์, ทำสำเนา, คัดลอกเส้นทาง, แสดงในโฟลเดอร์, ปิด, ปิดแท็บอื่น, ปิดด้านขวา และปิดทั้งหมด
-- **Markdown Toolbar ครบชุด (แถวเดียว ไม่มี Scrollbar) & เมนูลอย 2 แถว**: เพิ่มเครื่องมือครบถ้วน (`H1–H6`, `Underline`, `Highlight`, `Superscript`, `Subscript`, `Clear Format`, `Toggle`, `Footnote`, `Inline Math`, 8 Diagrams) รวมเครื่องมือที่เกินเข้าเมนู **`⋯` (`More`)** แทนการ Scroll, เพิ่มปุ่มปิด **`X`** บนแถบ และลากด้ามจับเพื่อวาง **บน / ล่าง / ขวา** หรือ **ลอย 2 แถว** พร้อมจำตำแหน่งล่าสุด
+- **กด `Enter` สร้าง Block ใหม่ทุกกรณี**, **Bullet & Number หลายระดับมาตรฐานสากล**, **เลือกและลากย้ายหลายบล็อกพร้อมกัน**, **Toggle Auto-Focus และลากออกจาก Toggle ได้อิสระ**, **เมนูคลิกขวาอัจฉริยะ 3 โหมด**, **ลากสลับแท็บ & เมนูคลิกขวาบนแท็บ** และ **Markdown Toolbar แถวเดียวไม่มี Scrollbar + เมนูลอย 2 แถว**
 
 ---
 
 ## v1.1.0 (2026-12-22)
-
-### English
-- **Quick Insert `/` Menu (32 Markdown Commands)**: Headings (`H1–H4`, Normal), 4-size collapsible **Toggle Blocks** (`Normal`, `H1`, `H2`, `H3`), formatting marks, lists/checklists, tables, callouts, code/math blocks, local/URL image picker, links, and 8 diagram templates.
-- **New Block Controls (`+ ⋮⋮`)**: Minimal `+` (insert clean blank line) and 6-dot handle opening the Block Actions menu (Turn into, Add below, Duplicate, Move up/down, Delete), plus direct `+` / Delete buttons on Diagram, Code, and Toggle cards.
-- **Preview Edit UX**: Visible high-contrast blinking caret (`caret-color`) with auto-focus, clickable bottom padding to add a new line, and unified edit banner.
-- **Full Session & Unsaved Draft Recovery**: Restores open tabs, unsaved drafts, view mode, zoom, theme, and sidebar state on reopen.
-- **Native Unsaved Close Prompt**: 3-button confirmation dialog (**Yes** Save / **No** Discard / **Cancel**).
-- **Dual-Pane "This PC" File Explorer & Google Drive**: Fast single-level browser with Google Drive quick-connect, Quick Access, local drives, Back/Up navigation, file sizes, and inline Create/Rename/Recycle Bin actions.
-- **Logo App Menu & Collapsible Format Bar**: Clean headerless design with File/Edit/View/Language/Help inside the logo menu and collapsible Markdown toolbar.
-- **In-App Auto-Update**: Integrated `electron-updater` linked to GitHub Releases (`ppm129/marknodown`) with automatic check, manual check, download progress banner, and **Restart & Update**.
-
-### ภาษาไทย
-- **เมนูคำสั่งด่วน `/` (32 คำสั่ง Markdown)**: หัวข้อ (`H1–H4`, ปกติ), **Toggle 4 ขนาด** (`Normal`, `H1`, `H2`, `H3`), จัดรูปแบบข้อความ, รายการ/Checklist, ตาราง, Callout, Code/Math, แนบรูปภาพจากเครื่องหรือ URL, ลิงก์ และแผนภาพ 8 รูปแบบ
-- **ปุ่มจัดการบล็อก (`+ ⋮⋮`)**: ปุ่ม `+` เพิ่มบรรทัดเปล่าทันที และจุด 6 จุดเปิดเมนูจัดการบล็อก (เปลี่ยนรูปแบบ, เพิ่มด้านล่าง, ทำสำเนา, เลื่อนขึ้น/ลง, ลบ) พร้อมปุ่ม `+` / ลบ บนการ์ด Diagram, Code และ Toggle
-- **ปรับปรุง UX โหมด Preview Edit**: แสดงเคอร์เซอร์กระพริบชัดเจน, Auto-focus, คลิกพื้นที่ด้านล่างเพื่อขึ้นบรรทัดใหม่ และรวมแถบคำแนะนำไว้ด้านบน
-- **กู้คืนแท็บและงานที่ยังไม่บันทึก**: จดจำแท็บทั้งหมด, draft ที่ยังไม่เซฟ, มุมมอง, ซูม, ธีม และ Sidebar เมื่อปิดแล้วเปิดใหม่
-- **ยืนยันก่อนปิดไฟล์ที่ยังไม่ Save**: กล่องข้อความ 3 ปุ่ม (**ใช่ (บันทึก) / ไม่ (ไม่บันทึก) / ยกเลิก**)
-- **Sidebar แบบ This PC & Google Drive**: แถบซ้ายแสดง Google Drive / Quick Access / ไดรฟ์ในเครื่อง และฝั่งขวาแสดงโฟลเดอร์กับไฟล์ `.md` พร้อม Back/Up, ขนาดไฟล์ และสร้าง/เปลี่ยนชื่อ/ลบ
-- **เมนูโลโก้ & ยุบ/ขยายแถบเครื่องมือ Markdown**: ซ่อนแถบเมนูระบบด้านบนแล้วย้ายเข้าใต้โลโก้ MarkNoDown พร้อมปุ่มยุบ/ขยายแถบเครื่องมือ
-- **ระบบอัปเดตอัตโนมัติในตัวแอป**: เชื่อมต่อ GitHub Releases (`ppm129/marknodown`) รองรับตรวจอัตโนมัติ, กดตรวจเอง, แถบความคืบหน้า และปุ่มรีสตาร์ตเพื่ออัปเดต
-
----
+- Quick Insert `/` Menu (32 commands), `+ ⋮⋮` block controls, Preview Edit visible caret, full session & draft recovery, native 3-button unsaved close prompt, dual-pane This PC + Google Drive explorer, logo menu, and in-app auto-update.
 
 ## v1.0.2 (2026-12-21)
-- Switched default language to English (`en`) with full `TH`/`EN` toggle.
-- Opened `.md` files in read-only Preview mode by default.
-- Refined About modal (version, release date, credit).
-- Size optimization: installer **122.84 MB → 82.95 MB**, unpacked **485.81 MB → 256.18 MB**.
-- RAM optimization: lazy-loaded diagram engines/editors/modals, bounded LRU diagram cache, Chromium/V8 memory tuning (**Private RAM -43.1%**).
+- Default English locale, Preview mode default for `.md`, size optimization (82.95 MB installer), and RAM optimization (**Private RAM -43.1%**).
 
 ## v1.0.0 (2026-12-21)
 - Initial release of MarkNoDown with offline multi-engine diagrams, interactive HTML & PDF export, Find & Replace, Light/Dark themes, and zero-exposure issue/feature reporting.
