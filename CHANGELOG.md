@@ -1,5 +1,35 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.2.0 (2026-12-23)
+
+### English
+- **Complete 17-Option Block Turn Into**: Added `T`, `H1–H6`, `•`, `1.`, `☑`, `“”`, `💡`, `<>`, `▸T`, `▸1–3` conversions (preserving text) across the 6-dot block handle (`⋮⋮`), right-click Block menu, and right-click Text Selection menu.
+- **Unlimited Multi-Tab Notion Web Viewer**:
+  - Added Electron `WebContentsView` Notion tabs sharing one persistent sandboxed session (`persist:notion`, zero preload, no local filesystem access).
+  - Defaults new Notion tabs to `https://www.notion.so/login` (goes straight to login when signed out or directly into the logged-in workspace when signed in).
+  - Fixed OAuth/SSO popup blocking by natively allowing `WindowProxy`/`window.opener` handshakes with clean desktop Chrome User-Agent for Google, ChatGPT, Apple, Microsoft, and enterprise SSO.
+  - Added **`Ctrl + Scroll`**, `Ctrl++`/`Ctrl+-`/`Ctrl+0` zoom (`60%`–`220%`) synchronized across Notion, `.md`, and `.txt` tabs and persisted across navigations.
+- **Plain Text (`.txt`/`.log`/`.csv`/`.tsv`) Support & Offline Converter**:
+  - Added full plain text editing with Word Wrap, case transforms, trim trailing spaces, remove blank lines, sort lines, and deduplicate lines.
+  - Added pure offline rule-based **TXT → Markdown** converter (headings, lists, checklists, tables, dividers, key-values, URLs, SQL/JSON code blocks).
+  - Added dockable **TXT Toolbar** and context-sensitive bar visibility (`.md` → Markdown bar, `.txt` → TXT bar, Notion → zero format bars with inline Back/Forward/Reload/Home in the top toolbar).
+- **Adaptive Toolbar Overflow**: Removed permanently hardcoded `⋯` on the TXT bar (moving `Remove blank lines` directly onto the rail) and refined Markdown bar size estimates so tools collapse into `⋯` **only** when out of space.
+
+### ภาษาไทย
+- **เปลี่ยนรูปแบบบล็อก (Turn Into) ครบ 17 รูปแบบ**: เพิ่มการแปลงเป็น `T`, `H1–H6`, `•`, `1.`, `☑`, `“”`, `💡`, `<>`, `▸T`, `▸1–3` (รักษาข้อความเดิมครบถ้วน) ทั้งจากปุ่มจุด 6 จุด (`⋮⋮`), เมนูคลิกขวาบนบล็อก และเมนูคลิกขวาขณะคลุมข้อความ
+- **เปิดหน้าเว็บไซต์ Notion ได้ไม่จำกัดแท็บ**:
+  - รองรับแท็บ Notion แบบ `WebContentsView` ใช้เซสชันร่วมกัน (`persist:notion`, sandbox เข้มงวด ไม่มี preload) ล็อกอินครั้งเดียวใช้งานได้ทุกแท็บ
+  - ตั้งค่าเริ่มต้นเป็น `https://www.notion.so/login` เพื่อให้เปิดหน้า Login เมื่อยังไม่ได้เข้าสู่ระบบ และพาเข้าหน้า Workspace ที่ล็อกอินอยู่ทันทีเมื่อมีเซสชันแล้ว
+  - แก้ปัญหาบล็อก Popup ระหว่างล็อกอินด้วย Google, ChatGPT, Apple, Microsoft และ SSO ให้ใช้งานได้ตามปกติ
+  - รองรับการย่อ/ขยาย **`Ctrl + Scroll`** และคีย์ลัด `Ctrl++` / `Ctrl+-` / `Ctrl+0` (`60%`–`220%`) ซิงก์ร่วมกับไฟล์ `.md` และ `.txt` พร้อมจำค่าข้ามการเปลี่ยนหน้า
+- **รองรับไฟล์ `.txt`/`.log`/`.csv`/`.tsv` & แปลงเป็น `.md` แบบออฟไลน์**:
+  - รองรับ Word Wrap, แปลงตัวพิมพ์, ตัดช่องว่างท้ายบรรทัด, ลบบรรทัดว่าง, เรียงบรรทัด และลบบรรทัดซ้ำ
+  - แปลง `.txt` เป็นแท็บ `.md` อัตโนมัติแบบไม่ต้องใช้ AI (หัวข้อ, รายการ, Checklist, ตาราง, เส้นคั่น, key-value, ลิงก์, SQL/JSON)
+  - แถบเครื่องมือปรับตามประเภทแท็บ (`.md` → แถบ Markdown, `.txt` → แถบ TXT, Notion → ซ่อนแถบเครื่องมือเพิ่มพื้นที่ทำงาน)
+- **แถบเครื่องมือแสดงปุ่มครบตามพื้นที่จริง**: นำปุ่ม `⋯` แบบตายตัวออกจากแถบ TXT (ย้าย `ลบบรรทัดว่าง` ขึ้นมาบนแถบ) และปรับการคำนวณพื้นที่แถบ Markdown ให้ตัดเข้า `⋯` **เฉพาะเมื่อพื้นที่ไม่พอจริง ๆ** เท่านั้น
+
+---
+
 ## v1.1.1 (2026-12-23)
 
 ### English
