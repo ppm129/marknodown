@@ -1,5 +1,21 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.2.1 (2026-12-24)
+
+### English
+- **Independent Per-Type Zoom Memory (`60%`–`220%`)**:
+  - Zoom levels are now tracked and persisted separately per tab type (`markdown`, `text`, and `notion`) via `zoomByKind` in `session.json` (with safe backward-compatible fallback for legacy sessions).
+  - All tabs of the **same type** share the exact same zoom level without affecting tabs of other types.
+  - `Ctrl + Scroll`, `Ctrl++` / `Ctrl+-` / `Ctrl+0`, menu Zoom controls, and StatusBar zoom reset apply strictly to the active tab type (`contentZoom = zoomByKind[activeTabKind]`).
+
+### ภาษาไทย
+- **แยกการจำระดับย่อ/ขยาย (Zoom) อิสระตามประเภทแท็บ (`60%`–`220%`)**:
+  - บันทึกและกู้คืนระดับซูมแยกตามประเภทแท็บ (`markdown`, `text` และ `notion`) ผ่าน `zoomByKind` ใน `session.json` (รองรับไฟล์ session รุ่นเดิมอัตโนมัติ)
+  - แท็บ **ประเภทเดียวกัน** จะแสดงขนาดเท่ากันทุกแท็บ โดยไม่ไปเปลี่ยนขนาดของแท็บประเภทอื่น
+  - การปรับซูมผ่าน `Ctrl + Scroll`, `Ctrl++` / `Ctrl+-` / `Ctrl+0`, เมนูซูม และการรีเซ็ตบนแถบสถานะจะมีผลเฉพาะประเภทแท็บที่เปิดใช้งานอยู่เท่านั้น
+
+---
+
 ## v1.2.0 (2026-12-23)
 
 ### English
