@@ -1,5 +1,33 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.1.1 (2026-12-23)
+
+### English
+- **Enter Always Creates a New Block**: Every `Enter` creates an independent block — including paragraphs, headings, quotes, tables, code blocks, **bullets, numbered lists, checklists, and items inside Toggle blocks**.
+- **International Multi-Level List Hierarchy**:
+  - Bullets: `•` → `◦` → `▪` (`disc` → `circle` → `square`)
+  - Numbers: `1., 2., 3.` → `a., b., c.` → `i., ii., iii.` (`decimal` → `lower-alpha` → `lower-roman`)
+  - `Tab` indents one level, `Shift+Tab` / `Backspace` at line start outdents one level, `Enter` creates a new block at the same level, and auto-numbering preserves outer sequence (matching in Preview Edit, Preview, and HTML/PDF export).
+- **Multi-Block Selection & Free Drag-and-Drop**: Drag the 6-dot handle (`⋮⋮`) to reorder single or multiple blocks (marquee drag-select, `Shift+Click`, or multi-block text selection) with moving-count badge.
+- **Enhanced Toggle Blocks**: Auto-focuses the Toggle title immediately when inserted; every inner line is an independent block that can be dragged inside or **dragged directly out of the Toggle** (plus a 1-click **Move out of Toggle** action).
+- **Context-Aware Right-Click Menu (3 Modes)**: Adapts automatically for **text selection** (quick inline format strip + Cut/Copy/Paste/Clear), **multi-block selection** (Copy/Duplicate/Move/Clear/Delete), and **single block** (Turn Into grid, Copy/Paste, Add Below, Duplicate, Move Up/Down, Move out of Toggle, Delete).
+- **Tab Drag-to-Reorder & Context Menu**: Drag tabs freely to reorder; right-click tabs for Save, Save As, Rename (inline modal), Duplicate, Copy Path, Reveal in File Explorer, Close, Close Others, Close to the Right, and Close All.
+- **Smart Single-Row Markdown Toolbar (No Scrollbar) & Floating 2-Row Mode**: Complete formatting tools (`H1–H6`, `Underline`, `Highlight`, `Superscript`, `Subscript`, `Clear Format`, `Toggle` dropdown, `Footnote`, `Inline Math`, `Math Block`, 8 Diagrams). Overflow moves automatically into a **`⋯` (`More`)** popover instead of scrolling, with a direct **`X` Close** button and drag-handle docking to **Top**, **Bottom**, **Right**, or a **2-row Floating Palette** (position persisted across restarts).
+
+### ภาษาไทย
+- **กด `Enter` สร้าง Block ใหม่ทุกกรณี**: รองรับทั้งย่อหน้า, หัวข้อ, Quote, ตาราง, โค้ด, **Bullet, Number, Checklist และแถวภายใน Toggle**
+- **โครงสร้าง Bullet & Number หลายระดับมาตรฐานสากล**:
+  - Bullet: `•` → `◦` → `▪` (`disc` → `circle` → `square`)
+  - Number: `1., 2., 3.` → `a., b., c.` → `i., ii., iii.` (`decimal` → `lower-alpha` → `lower-roman`)
+  - กด `Tab` เพิ่มระดับย่อย, `Shift+Tab` หรือ `Backspace` หน้าสุดเพื่อลดระดับขึ้น, `Enter` สร้างบล็อกใหม่ระดับเดิม และรันเลขลำดับอัตโนมัติ (แสดงผลตรงกันทั้ง Preview Edit, Preview และไฟล์ Export HTML/PDF)
+- **เลือกและลากย้ายหลายบล็อกพร้อมกัน**: ลากปุ่ม 6 จุด (`⋮⋮`) ย้ายได้ทั้งบล็อกเดี่ยวและหลายบล็อก (ลากคลุมพื้นที่ว่าง / `Shift+Click` / คลุมข้อความข้ามบล็อก) พร้อมป้ายแสดงจำนวนบล็อกที่กำลังย้าย
+- **ปรับปรุง Toggle Blocks**: โฟกัสที่บรรทัดหัวข้อทันทีเมื่อแทรก, ทุกแถวด้านในเป็นบล็อกอิสระ ลากสลับหรือ **ลากออกจาก Toggle ได้อิสระ** พร้อมปุ่มลัด **ย้ายออกจาก Toggle**
+- **เมนูคลิกขวาอัจฉริยะ 3 โหมด**: ปรับตามบริบท — **คลุมข้อความ** (แถบจัดรูปแบบด่วน/ตัด/คัดลอก/วาง/ล้างรูปแบบ), **เลือกหลายบล็อก** (คัดลอก/ทำสำเนา/เลื่อน/ยกเลิกเลือก/ลบ) และ **บล็อกเดี่ยว** (เปลี่ยนรูปแบบ/คัดลอก/วาง/เพิ่ม/ทำสำเนา/เลื่อน/ย้ายออกจาก Toggle/ลบ)
+- **ลากสลับแท็บ & เมนูคลิกขวาบนแท็บ**: ลากแท็บเรียงลำดับอิสระ และคลิกขวาเพื่อบันทึก, บันทึกเป็น..., เปลี่ยนชื่อไฟล์, ทำสำเนา, คัดลอกเส้นทาง, แสดงในโฟลเดอร์, ปิด, ปิดแท็บอื่น, ปิดด้านขวา และปิดทั้งหมด
+- **Markdown Toolbar ครบชุด (แถวเดียว ไม่มี Scrollbar) & เมนูลอย 2 แถว**: เพิ่มเครื่องมือครบถ้วน (`H1–H6`, `Underline`, `Highlight`, `Superscript`, `Subscript`, `Clear Format`, `Toggle`, `Footnote`, `Inline Math`, 8 Diagrams) รวมเครื่องมือที่เกินเข้าเมนู **`⋯` (`More`)** แทนการ Scroll, เพิ่มปุ่มปิด **`X`** บนแถบ และลากด้ามจับเพื่อวาง **บน / ล่าง / ขวา** หรือ **ลอย 2 แถว** พร้อมจำตำแหน่งล่าสุด
+
+---
+
 ## v1.1.0 (2026-12-22)
 
 ### English
