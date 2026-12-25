@@ -1,5 +1,17 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.2.4 (2026-12-25)
+
+### English
+- **Identical Fit-to-Frame Diagrams in Markdown Edit Mode**: Diagrams inside Visual Preview Edit Mode now auto-fit the full diagram within the exact same frame width as read-only Preview mode, adding inline `-` / `Fit` (`%`) / `+` zoom buttons, `Ctrl + Scroll` inline zooming, and drag-to-pan while keeping Show/Hide Code, Fullscreen, Add Block Below, Delete, and live editing intact.
+- **Fixed Intermittent Blank PDF Tab from File Explorer**: Eliminated the IPC race condition between view creation and bounds synchronization (`visibleBounds` persistence across `createPdfTab`, `createTab`, and `createOrUpdateHtmlTab`) and ensured reopening an existing PDF tab always activates its native view immediately.
+
+### ภาษาไทย
+- **Diagram ในโหมดแก้ไข Markdown แสดงเต็มและขนาดกรอบเท่าโหมด Preview 100%**: ย่อให้เห็นครบทั้งแผนภาพในกรอบขนาดเดียวกับโหมด Preview พร้อมเพิ่มปุ่มซูม `-` / `Fit` (`%`) / `+`, รองรับ `Ctrl + Scroll` และลากเลื่อนดูเมื่อซูม โดยคงความสามารถเดิม (Show/Hide Code, Fullscreen, เพิ่มบล็อกด้านล่าง, ลบ, แก้ไขสด) ครบถ้วน
+- **แก้ปัญหาเปิดไฟล์ PDF จาก File Explorer แล้วบางครั้งแท็บว่างเปล่า**: แก้ race condition ระหว่างคำสั่งสร้างมุมมอง PDF กับการตั้งค่าขนาด/การแสดงผล (`visibleBounds`) และรับประกันว่าทั้งแท็บ PDF ที่เปิดใหม่และที่เปิดซ้ำแสดงไฟล์ทันทีทุกครั้ง
+
+---
+
 ## v1.2.3 (2026-12-25)
 
 ### English
