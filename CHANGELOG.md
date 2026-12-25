@@ -1,5 +1,29 @@
 # Changelog / ประวัติการเปลี่ยนแปลง
 
+## v1.2.3 (2026-12-25)
+
+### English
+- **Split Tabs Across All File Types**: Combine any two tabs (`.md`, `.html`, `.pdf`, `.csv`, `.tsv`, `.txt`, Web) in a single tab with Left-Right or Top-Bottom layout, swap panes, draggable divider (`20%`–`80%`), and instant unsplit.
+- **Isolated HTML Preview & Lossless In-Place Editing**: Opens `.html`/`.htm` in Preview mode inside an isolated sandboxed `WebContentsView` (preserving diagram Zoom `+/-` & Fullscreen). Clicking **Edit** edits text and formatting in place while locking and keeping all diagrams, SVGs, images, `<style>`, and `<script>` intact. Includes offline lossless **HTML ↔ Markdown** conversion.
+- **Built-in PDF Reader, Clean Thai/Unicode Copy & Fullscreen Exit**: Native PDF viewer with right-click context menu (`Copy (Clean Text)`, `Copy Raw Text`, `Select All`, `Zoom`, `Print`, `Show in File Explorer`, `Open with Default App`, `Copy File Path`), Thai PUA + **Chromium/PDFium bold duplicate-cluster & false line-break repair** across `Ctrl+C` (including PDF extension child) and editor paste, plus global `Esc` / `F11` / right-click **Exit Fullscreen**.
+- **Interactive CSV / TSV Table Viewer & Editor**: Opens `.csv`/`.tsv` in read-only **Preview** table first (sticky header, row numbers, draggable column resize, search highlight). Click **Edit** for cell/multiline editing, Undo/Redo, insert/delete row/col, numeric/locale sorting, keyboard navigation, and cell context menu.
+- **Markdown Table Manager & Crisp Borders**: Resizable columns, add/remove rows & columns, merge/split cells, header toggle, row density (`S/M/L`), and sharp gridlines in Light & Dark modes.
+- **Streamlined Toolbar, Per-Button Overflow & Complete Tab Badges**: Compact `New ▾` dropdown (Markdown/Website), per-button dynamic overflow across Markdown/HTML/TXT format bars, and badges on every tab (`MD`, `HTML`, `PDF`, `CSV`, `TSV`, `TXT`, `LOG`, and website favicons).
+- **Deterministic Lazy Chunk Loading**: Fixed stale-hash `mermaid.core-*.js` dynamic import errors while preserving lazy loading and low RAM usage.
+- **Windows File Explorer Right-Click Integration**: Per-user (`HKCU`, no UAC) `"Open with MarkNoDown"` context menu & file associations for all 11 supported extensions (`.md`, `.markdown`, `.mdown`, `.mkd`, `.html`, `.htm`, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv`).
+
+### ภาษาไทย
+- **Split Tabs รวมดู 2 แท็บได้ทุกประเภทไฟล์**: รวมแท็บ `.md`, `.html`, `.pdf`, `.csv`, `.tsv`, `.txt` หรือเว็บไซต์ไว้ในหน้าแท็บเดียวกัน สลับซ้าย-ขวา / บน-ล่าง ลากเส้นแบ่งกลางปรับขนาด (`20%`–`80%`) สลับฝั่ง และแยกออกได้ทันที
+- **HTML Preview แยกอิสระ + แก้ไขคง Diagram/รูปภาพครบ 100% + แปลง HTML ↔ Markdown**: เปิด `.html`/`.htm` ในโหมด Preview เป็นค่าเริ่มต้น รองรับ Zoom `+/-` และ Fullscreen ของ Diagram เต็มรูปแบบ เมื่อกด **Edit** จะแก้ไขบนหน้าเอกสารเดิมโดยคง Diagram, SVG, รูปภาพ, `<style>` และ `<script>` ครบทุกอย่าง พร้อมแปลง **HTML ↔ Markdown** แบบออฟไลน์
+- **ตัวอ่าน PDF ในตัว + คัดลอกภาษาไทยสะอาด + ออกจากเต็มจอได้สมบูรณ์**: เมนูคลิกขวาบน PDF ครบครัน แก้ไขข้อความไทยซ้อน/ตัดบรรทัดผิดจาก Chromium/PDFium และรหัส PUA ทั้งตอน `Ctrl+C`, คลิกขวา และตอนวางใน Editor รวมถึงออกเต็มจอได้ทั้ง `Esc`, `F11` และเมนูคลิกขวา
+- **ตาราง CSV / TSV แบบอินเทอร์แอคทีฟ**: เปิดดู Preview เป็นตารางก่อน แล้วกด **Edit** เพื่อแก้ไขเซลล์/หลายบรรทัด เพิ่ม/ลบแถว-คอลัมน์ เรียงข้อมูล `A→Z`/`Z→A` ปรับความกว้างคอลัมน์ `Undo/Redo` และคลิกขวาจัดการตาราง
+- **เครื่องมือจัดการตาราง Markdown + เส้นตารางชัดเจน**: ปรับขนาดคอลัมน์ เพิ่ม/ลบแถว-คอลัมน์ ผสาน/แยกเซลล์ ปรับความสูงแถว พร้อมเส้นตารางชัดทั้ง Light & Dark mode
+- **UI สะอาด เติมปุ่มเต็มพื้นที่ & ป้ายประเภทไฟล์ครบทุกแท็บ**: รวมปุ่ม `New ▾`, คำนวณแถบเครื่องมือทีละปุ่มก่อนซ่อนลง `⋯`/`⋮`, และแสดงป้าย `MD`, `HTML`, `PDF`, `CSV`, `TSV`, `TXT`, `LOG` และ Favicon เว็บไซต์ครบทุกแท็บ
+- **แก้ Diagram โหลดไม่ขึ้น (`mermaid.core.js`)**: ใช้ชื่อ chunk คงที่ ป้องกัน error `Failed to fetch dynamically imported module`
+- **คลิกขวา `"Open with MarkNoDown"` จาก File Explorer**: รองรับครบทั้ง 11 นามสกุล (`.md`, `.markdown`, `.mdown`, `.mkd`, `.html`, `.htm`, `.pdf`, `.txt`, `.log`, `.csv`, `.tsv`) แบบต่อผู้ใช้ `HKCU` ไม่ต้องใช้สิทธิ์ Admin
+
+---
+
 ## v1.2.2 (2026-12-24)
 
 ### English
